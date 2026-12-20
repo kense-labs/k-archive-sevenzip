@@ -27,7 +27,7 @@ fn extract_entry(header: const u8[:], entry_path: const u8[:], max_bytes: i64, o
     }
     let maj = header[6] as i64;
     let min_v = header[7] as i64;
-    let dsz = (header[8] as i64) | ((header[9] as i64) << 8) | ((header[10] as i64) << 16) | ((header[11] as i64) << 24);
+    let dsz = header[8] | ((header[9] as i64) << 8) | ((header[10] as i64) << 16) | ((header[11] as i64) << 24);
     if dsz < 0 || dsz > max_bytes || 12 + dsz > header.len {
         return 3;
     }

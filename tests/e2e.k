@@ -13,5 +13,10 @@ fn main() {
 
     // Budget cap enforced
     assert(archive_sevenzip::extract_entry(hdr, "a.txt", 2, meta) == 3);
+
+    // Invalid signature, absolute path & diagnostic
+    assert(archive_sevenzip::extract_entry("bad", "a.txt", 64, meta) == 1);
+    assert(archive_sevenzip::extract_entry(hdr, "/etc/passwd", 64, meta) == 2);
+    assert(archive_sevenzip::sevenzip_diagnostic(3) == "bounds_or_budget_exceeded");
     print("E2E OK");
 }
