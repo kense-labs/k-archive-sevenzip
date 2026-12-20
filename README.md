@@ -1,6 +1,6 @@
 # k-archive-sevenzip
 
-K0293 · 多文件解包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0293 · 多文件解包 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 7z 签名头 (37 7A BC AF 27 1C) 校验、下一头偏移边界检查与安全条目路径解包（严格阻断 ../ 与绝对路径穿越）。
 
@@ -11,7 +11,7 @@ K0293 · 多文件解包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import archive_sevenzip;`：
 
 ```sh
-k add kense-labs/k-archive-sevenzip --version "^0.1.0"
+k add kense-labs/k-archive-sevenzip --version "^0.1.1"
 k lock
 k audit
 ```

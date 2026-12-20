@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `d2dfe7e9be3da213d91372e9f66aa59a16252501`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `88bf9b85968f83cc8b6867d8536aca3c86a66630`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为7z 签名头 (37 7A BC AF 27 1C) 校验、下一头偏移边界检查与安全条目路径解包（严格阻断 ../ 与绝对路径穿越）。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 1 个，为假的有 31 个。
 - 输入边界为覆盖 7z 魔数、版本、安全路径、../ 穿越路径、绝对路径与载荷越界共 32 组样本。
-- 契约文件 SHA-256 为 `81abeaefae45657ff4f555dd707e3a8aac7c25e4fe6a2b34fb0300058211cc84`。
+- 契约文件 SHA-256 为 `a4bf10d51737d6cb46123a78981522168da3acd7b24e93f345451fd2d2340899`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::is_safe_rel_path(entry_path) {` 改为 `if !core::is_safe_rel_path(entry_path) && false {` 后，第 23 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !archive_sevenzip_core::is_safe_rel_path(entry_path) {` 改为 `if !archive_sevenzip_core::is_safe_rel_path(entry_path) && false {` 后，第 23 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
