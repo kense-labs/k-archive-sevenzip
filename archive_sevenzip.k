@@ -1,7 +1,7 @@
 namespace archive_sevenzip;
 
 import std;
-import .internal.core;
+import .internal.archive_sevenzip_core;
 
 struct EntryMeta {
     major:     i64      = 0,
@@ -19,10 +19,10 @@ fn sevenzip_diagnostic(rc: i64) -> const u8[:] {
 
 fn extract_entry(header: const u8[:], entry_path: const u8[:], max_bytes: i64, out: EntryMeta&) -> i64 {
     out = EntryMeta { .. };
-    if !core::has_7z_sig(header) {
+    if !archive_sevenzip_core::has_7z_sig(header) {
         return 1;
     }
-    if !core::is_safe_rel_path(entry_path) {
+    if !archive_sevenzip_core::is_safe_rel_path(entry_path) {
         return 2;
     }
     let maj = header[6] as i64;

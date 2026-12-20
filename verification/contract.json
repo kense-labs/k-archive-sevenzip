@@ -2,7 +2,7 @@
   "scope": "7z 签名头 (37 7A BC AF 27 1C) 校验、下一头偏移边界检查与安全条目路径解包（严格阻断 ../ 与绝对路径穿越）。",
   "domain": "覆盖 7z 魔数、版本、安全路径、../ 穿越路径、绝对路径与载荷越界共 32 组样本。",
   "mutant": [
-    "if !core::is_safe_rel_path(entry_path) {",
-    "if !core::is_safe_rel_path(entry_path) && false {"
+    "if !archive_sevenzip_core::is_safe_rel_path(entry_path) {",
+    "if !archive_sevenzip_core::is_safe_rel_path(entry_path) && false {"
   ]
 }
