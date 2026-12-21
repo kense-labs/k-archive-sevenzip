@@ -26,4 +26,15 @@ fn main() {
             }
         }
     }
+    var enc: u8[16] = [0; 16];
+    let erc = archive_sevenzip::encode_header(0, 4, 4, enc);
+    enc[12] = 10; enc[13] = 20; enc[14] = 30; enc[15] = 40;
+    var meta = archive_sevenzip::EntryMeta { .. };
+    var pay: u8[8] = [0; 8];
+    var plen: i64 = 0;
+    let prc = archive_sevenzip::extract_payload(enc, "ok.bin", 16, meta, pay, plen);
+    let rt_ok = erc == 0 && prc == 0 && archive_sevenzip::is_sevenzip(enc) &&
+                archive_sevenzip::is_safe_path("ok.bin") && !archive_sevenzip::is_safe_path("../x") &&
+                plen == 4 && pay[0] == 10 && pay[3] == 40;
+    law(idx, true, erc == 0 && prc == 0, rt_ok);
 }

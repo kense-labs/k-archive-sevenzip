@@ -2,6 +2,17 @@
 
 All notable changes to `k-archive-sevenzip` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `is_sevenzip` to check the 6-byte 7z magic signature.
+- `is_safe_path` to validate relative archive entry paths.
+- `encode_header` to serialize a 12-byte 7z header prefix.
+- `extract_payload` to extract both entry metadata and payload bytes.
+
+### Changed
+- Removed redundant bounds-checked helper calls in `extract_entry` after signature validation.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

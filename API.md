@@ -3,8 +3,12 @@
 建议导入名为 `archive_sevenzip`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-extract_entry(input, options) -> Result
-sevenzip_diagnostic(error) -> Diagnostic
+extract_entry(header: const u8[:], entry_path: const u8[:], max_bytes: i64, out: EntryMeta&) -> i64
+extract_payload(header: const u8[:], entry_path: const u8[:], max_bytes: i64, out: EntryMeta&, payload: u8[:], out_len: i64&) -> i64
+encode_header(major: i64, minor: i64, data_size: i64, out: u8[:]) -> i64
+is_sevenzip(buf: const u8[:]) -> bool
+is_safe_path(path: const u8[:]) -> bool
+sevenzip_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-7z 签名头 (37 7A BC AF 27 1C) 校验、下一头偏移边界检查与安全条目路径解包（严格阻断 ../ 与绝对路径穿越）。
+7z 签名头 (37 7A BC AF 27 1C) 编解码与校验、下一头偏移边界检查与安全条目路径解包（支持 `extract_entry`、`extract_payload`、`encode_header`、`is_sevenzip`、`is_safe_path`，严格阻断 ../ 与绝对路径穿越）。
 
 ## 架构设计
 
