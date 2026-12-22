@@ -4,5 +4,12 @@
   "mutant": [
     "if !archive_sevenzip_core::is_safe_rel_path(entry_path) {",
     "if !archive_sevenzip_core::is_safe_rel_path(entry_path) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "3481569632080a196be514357aa4f1e1b87e9c52",
+    "preservedRowsSha256": "c00e41dcccc330601a6d932b4de9cce43c941ce8547936daaa9dc4bbd1adc30d"
+  }
 }
